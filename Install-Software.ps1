@@ -47,6 +47,7 @@ $winget = [ordered]@{
     Firefox                              = 'winget install --id Mozilla.Firefox -e'
     Chrome                               = 'winget install --id=Google.Chrome -e'
     Brave                                = 'winget install --id=Brave.Brave -e'
+    VisualStudioBuildTools               = 'winget install --id Microsoft.VisualStudio.BuildTools -e'
 }
 
 #---------------------------------------------------------------
@@ -54,10 +55,10 @@ $winget = [ordered]@{
 
 if (-not (Test-IsAdmin)) {
 
-    Write-Host 
+    Write-Host
     Write-Host "Script must run with administrator privileges: " -NoNewline -ForegroundColor Red
     Write-Host "sudo pwsh -executionpolicy remotesigned -File $($MyInvocation.MyCommand.Definition)" -ForegroundColor Yellow  # https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.invocationinfo?view=powershellsdk-7.4.0
-    
+
     exit 0
 }
 
